@@ -6,6 +6,8 @@ I'm studying for my CompTIA certs and working toward a SOC analyst role, and hon
 
 They run on [Killercoda](https://killercoda.com), which hosts the VM in the cloud, so even a laptop that can't run VirtualBox can do all of these.
 
+**📄 Browse all the labs:** https://brandonbr91.github.io/Killercoda-security-labs/ *(a clean catalog of everything below — enable GitHub Pages on the `main` branch `/docs` folder to turn it on)*
+
 ## What's in here
 
 11 labs, about 15–20 minutes each.

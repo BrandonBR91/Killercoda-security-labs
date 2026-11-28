@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Training Labs · BrandonBR91</title>
+<meta name="description" content="Hands-on, auto-graded cybersecurity labs — Linux admin, privilege escalation, and a full SOC analyst track. Real Linux, runs in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0f14; --panel:#141922; --panel2:#1b212c; --line:#283040;
+  --ink:#e8edf4; --mute:#93a0b4; --accent:#4d8bff; --accentsoft:#15233f;
+  --green:#35c27a; --greensoft:#123526; --amber:#e0a44a; --ambersoft:#352713;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* top bar */
+header.top{position:sticky;top:0;z-index:10;background:rgba(12,15,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.01em}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accentsoft)}
+.top nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+.top nav a{color:var(--mute);font-weight:600;font-size:14.5px;padding:8px 10px;border-radius:8px}
+.top nav a:hover{color:var(--ink)}
+.ghbtn{border:1px solid var(--line);border-radius:9px;padding:8px 13px!important;color:var(--ink)!important}
+.ghbtn:hover{border-color:var(--accent)}
+/* hero */
+.hero{padding:64px 0 36px;border-bottom:1px solid var(--line);background:radial-gradient(900px 300px at 15% -10%, rgba(77,139,255,.12), transparent)}
+.eyebrow{font:600 12.5px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.hero h1{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:-.025em;line-height:1.05;max-width:16ch}
+.hero p.lede{color:var(--mute);font-size:clamp(16px,2.3vw,19px);margin-top:18px;max-width:62ch}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+.stat b{display:block;font:800 26px Inter;letter-spacing:-.02em}
+.stat span{color:var(--mute);font-size:13px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px Inter;padding:12px 20px;border-radius:11px;cursor:pointer;border:0}
+.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.ghost:hover{border-color:var(--accent);color:#cfe0ff}
+/* sections */
+section.labs{padding:46px 0}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.shead .count{color:var(--mute);font:600 13px JetBrains Mono}
+.sdesc{color:var(--mute);margin:0 0 22px;max-width:70ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .14s,border-color .14s}
+.card:hover{transform:translateY(-3px);border-color:#3a506e}
+.card .row1{display:flex;align-items:center;gap:8px}
+.chip{font:700 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+.chip.beg{background:var(--greensoft);color:var(--green)}
+.chip.int{background:var(--ambersoft);color:var(--amber)}
+.steps{margin-left:auto;color:var(--mute);font:600 12px JetBrains Mono}
+.card h3{font-size:18px;font-weight:700;line-height:1.25}
+.card p{color:var(--mute);font-size:14.5px;flex:1}
+.cardcta{display:flex;gap:9px;margin-top:4px}
+.mini{font:600 13px Inter;padding:9px 14px;border-radius:9px;display:inline-flex;align-items:center;gap:6px}
+.mini.launch{background:var(--accent);color:#fff;flex:1;justify-content:center}.mini.launch:hover{filter:brightness(1.08)}
+.mini.src{border:1px solid var(--line);color:var(--ink)}.mini.src:hover{border-color:var(--accent)}
+.note{margin-top:14px;font-size:13px;color:var(--mute);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.note code{font:600 12.5px JetBrains Mono;background:#0a0d12;padding:1px 5px;border-radius:5px;color:#8fd0ff}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mute);font-size:14px}
+footer a{color:#cfe0ff}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><span class="dot"></span>Security Training Labs</a>
+  <nav>
+    <a href="#fundamentals">Fundamentals</a>
+    <a href="#soc">SOC Track</a>
+    <a class="ghbtn" href="https://github.com/BrandonBR91/Killercoda-security-labs" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div></header>
+
+<a id="top"></a>
+<div class="hero"><div class="wrap">
+  <p class="eyebrow">Hands-on · Auto-graded · Runs in your browser</p>
+  <h1>Learn security by doing, not by reading.</h1>
+  <p class="lede">I built these labs to practice the skills behind my CompTIA certs and a SOC analyst role — real Linux environments, not flashcards. Each one sets up a realistic scenario, makes you do the work, and checks whether you actually did it.</p>
+  <div class="stats">
+    <div class="stat"><b>11</b><span>interactive labs</span></div>
+    <div class="stat"><b>7</b><span>in the SOC track</span></div>
+    <div class="stat"><b>0</b><span>installs needed</span></div>
+    <div class="stat"><b>100%</b><span>auto-graded</span></div>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#soc">Explore the SOC track ↓</a>
+    <a class="btn ghost" href="https://github.com/BrandonBR91/Killercoda-security-labs" target="_blank" rel="noopener">View the source</a>
+  </div>
+</div></div>
+
+<section class="labs" id="fundamentals"><div class="wrap">
+  <div class="shead"><h2>Fundamentals</h2><span class="count">4 labs</span></div>
+  <p class="sdesc">The groundwork — Linux administration, cryptography, recon, and turning an attacker's foothold into a fix.</p>
+  <div class="grid" id="grid-fund"></div>
+</div></section>
+
+<section class="labs" id="soc" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="shead"><h2>SOC Analyst Track</h2><span class="count">7 labs · beginner → advanced</span></div>
+  <p class="sdesc">A path through the data a SOC analyst works every day: system logs, web logs, email, SIEM telemetry, endpoints, packet captures, and Windows events. Each lab hands you a real incident and asks you to work it.</p>
+  <div class="grid" id="grid-soc"></div>
+  <div class="note">▸ <b>Launch buttons go live once the labs are registered on Killercoda.</b> Until then, every lab is fully readable via its <b>Source</b> link. Scenario URLs follow <code>killercoda.com/BrandonBR91/scenario/&lt;lab&gt;</code>.</div>
+</div></section>
+
+<footer><div class="wrap">
+  Built by <a href="https://github.com/BrandonBR91" target="_blank" rel="noopener">BrandonBR91</a> · Open source under the MIT License · Labs run on <a href="https://killercoda.com" target="_blank" rel="noopener">Killercoda</a>.<br>
+  All scenarios use fake data on throwaway VMs, for learning only.
+</div></footer>
+
+<script>
+const GH = "https://github.com/BrandonBR91/Killercoda-security-labs/tree/main/";
+const KC = "https://killercoda.com/BrandonBR91/scenario/";
+const FUND = [
+  ["rhcsa-user-and-permission-management","RHCSA: User & Permission Management","beg",4,"Create users and groups, grant sudo, and build a setgid team share."],
+  ["security-plus-tls-and-crypto","Security+: TLS, Certificates & Crypto","beg",3,"Make an RSA key and certificate with OpenSSL, hash for integrity, and encrypt/decrypt with AES."],
+  ["network-enumeration-with-nmap","Network Enumeration with nmap","beg",3,"Scan a host, run service/version detection, and identify what's actually running."],
+  ["linux-privilege-escalation-find-and-fix","Linux Privilege Escalation: Find & Fix","int",3,"Track down a SUID binary, a sudo misconfig, and a writable root cron job — then remediate them."]
+];
+const SOC = [
+  ["soc-brute-force-log-triage","Brute-Force Log Triage","beg",3,"Work an SSH attack out of auth.log: rank the attacker, confirm the breach, find the account they planted."],
+  ["soc-web-log-attack-analysis","Web Server Log Attack Analysis","beg",4,"Pull a directory scanner, a SQL-injection probe, and the attacker's tool out of an nginx access log."],
+  ["soc-phishing-email-header-analysis","Phishing Email Header Analysis","beg",4,"Read the raw headers of a reported email to prove a 'PayPal' message is a phish."],
+  ["soc-siem-json-triage-with-jq","SIEM JSON Log Triage with jq","int",3,"Slice structured JSON events with jq to find the brute-forced account and trace the breach."],
+  ["soc-linux-host-intrusion-triage","Linux Host Intrusion Triage","int",4,"Hunt a rogue user, cron persistence and its C2 address, and a SUID backdoor — then contain it."],
+  ["soc-windows-event-log-triage","Windows Event Log Triage","int",3,"Use Windows Security Event IDs (4625/4624/4720…) to reconstruct an attack."],
+  ["soc-packet-analysis-tcpdump","Packet Analysis with tcpdump","int",3,"Pull a cleartext password and a C2 domain out of a packet capture with tcpdump and tshark."]
+];
+function card([slug,title,lvl,steps,blurb]){
+  const lab = lvl==="beg"?"Beginner":"Intermediate";
+  return `<article class="card">
+    <div class="row1"><span class="chip ${lvl}">${lab}</span><span class="steps">${steps} steps</span></div>
+    <h3>${title}</h3><p>${blurb}</p>
+    <div class="cardcta">
+      <a class="mini launch" href="${KC}${slug}" target="_blank" rel="noopener">Launch ↗</a>
+      <a class="mini src" href="${GH}${slug}" target="_blank" rel="noopener">Source</a>
+    </div></article>`;
+}
+document.getElementById("grid-fund").innerHTML = FUND.map(card).join("");
+document.getElementById("grid-soc").innerHTML = SOC.map(card).join("");
+</script>
+</body>
+</html>
