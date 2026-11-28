@@ -1,8 +1,12 @@
 # Security Training Labs
 
-Hands-on cybersecurity labs I built to actually *practice* this stuff instead of just reading about it. Each one spins up a real Linux machine in your browser, drops you into a scenario, and checks your work as you go. No install, no VM to set up on your own machine.
+Hey, I'm **Brandon**. 👋
 
-I'm studying for my CompTIA certs and working toward a SOC analyst role, and honestly I got tired of passive studying. Reading "run `find / -perm -4000` to find SUID binaries" is not the same as actually hunting down a backdoor someone left on a box. So I made labs that make you do the thing — and then grade whether you actually did it.
+I'm studying cybersecurity, and it's been a long journey to get here. Bootcamps tend to rush through everything, so I've done a lot of my real learning on TryHackMe and Hack The Box. Somewhere along the way I realized the best way to prove what I know is to build things, not just list courses. So I made this project.
+
+These are hands-on labs based on real-world scenarios. Each one spins up a real Linux machine in your browser, drops you into a situation (a brute-force attack, a planted backdoor, a phishing email), and checks your work as you go. I built them so employers can see what I've learned by doing it, and so I could sharpen those skills while building them.
+
+This is my career path, and I'm all in on it. If you're on your own journey into security, I hope something in here helps you too.
 
 They run on [Killercoda](https://killercoda.com), which hosts the VM in the cloud, so even a laptop that can't run VirtualBox can do all of these.
 
