@@ -1,0 +1,17 @@
+{
+  "title": "SOC: Web Server Log Attack Analysis",
+  "description": "Read an nginx access log like a SOC analyst: count visitors, catch a directory scanner, spot a SQL injection, and name the attacker's tool. Auto-graded.",
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "details": {
+    "intro": { "title": "Overview", "text": "intro/text.md", "background": "intro/background.sh" },
+    "steps": [
+      { "title": "Count the visitors", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "Catch the scanner", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "Spot the SQL injection", "text": "step3/text.md", "verify": "step3/verify.sh" },
+      { "title": "Name the tool", "text": "step4/text.md", "verify": "step4/verify.sh" }
+    ],
+    "finish": { "title": "Done", "text": "finish/text.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

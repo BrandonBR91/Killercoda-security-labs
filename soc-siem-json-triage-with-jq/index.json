@@ -1,0 +1,16 @@
+{
+  "title": "SOC: SIEM JSON Log Triage with jq",
+  "description": "Modern SIEMs speak JSON. Use jq to triage structured auth events: break down event types, find the brute-forced account, and trace the attacker's successful login. Auto-graded.",
+  "difficulty": "intermediate",
+  "time": "15 minutes",
+  "details": {
+    "intro": { "title": "Overview", "text": "intro/text.md", "background": "intro/background.sh" },
+    "steps": [
+      { "title": "Break down the events", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "Who is being brute-forced?", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "Trace the breach", "text": "step3/text.md", "verify": "step3/verify.sh" }
+    ],
+    "finish": { "title": "Done", "text": "finish/text.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

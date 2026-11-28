@@ -1,0 +1,17 @@
+{
+  "title": "SOC: Linux Host Intrusion Triage",
+  "description": "A Linux host shows signs of compromise. Hunt the rogue account, the cron persistence and its C2, and the SUID backdoor an attacker left behind, then remediate. Auto-graded.",
+  "difficulty": "intermediate",
+  "time": "20 minutes",
+  "details": {
+    "intro": { "title": "Overview", "text": "intro/text.md", "background": "intro/background.sh" },
+    "steps": [
+      { "title": "Find the rogue account", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "Persistence & C2", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "Find the SUID backdoor", "text": "step3/text.md", "verify": "step3/verify.sh" },
+      { "title": "Remediate", "text": "step4/text.md", "verify": "step4/verify.sh" }
+    ],
+    "finish": { "title": "Done", "text": "finish/text.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

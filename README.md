@@ -10,15 +10,27 @@ Built in the [Killercoda](https://killercoda.com) / Katacoda scenario format. Re
 
 ## The labs
 
+### Core labs
+
 | Lab | Level | Skills demonstrated | Steps |
 |-----|-------|---------------------|-------|
 | **RHCSA: User & Permission Management** | Beginner | User/group administration, `sudo`/`wheel`, setgid team directories, octal permissions | 4 |
 | **Security+: TLS, Certificates & Crypto** | Beginner | OpenSSL RSA keys & X.509 certs, SHA-256 integrity, AES encrypt/decrypt | 3 |
 | **Network Enumeration with nmap** | Beginner | Port scanning, `-sV` service/version detection, service identification | 3 |
 | **Linux Privilege Escalation: Find & Fix** | Intermediate | SUID enumeration (`find -perm -4000`), `sudo -l` abuse, world-writable root cron, remediation | 3 |
-| **SOC: Brute-Force Log Triage** | Beginner | `auth.log` analysis, `grep`/`awk`/`sort`/`uniq` pipelines, incident triage, persistence detection | 3 |
 
-Five self-contained labs, 15–20 minutes each, spanning Linux administration, cryptography, offensive recon, privilege-escalation remediation, and blue-team log analysis.
+### SOC Analyst track
+
+A focused path for aspiring Security Operations Center (SOC) analysts — reading logs, triaging hosts, and querying structured telemetry.
+
+| Lab | Level | Skills demonstrated | Steps |
+|-----|-------|---------------------|-------|
+| **SOC: Brute-Force Log Triage** | Beginner | `auth.log` analysis, `grep`/`awk`/`sort`/`uniq` pipelines, incident triage, persistence detection | 3 |
+| **SOC: Web Server Log Attack Analysis** | Beginner | nginx access-log analysis, scanner detection (404 patterns), SQL-injection spotting (500s), User-Agent fingerprinting | 4 |
+| **SOC: Linux Host Intrusion Triage** | Intermediate | Rogue-account hunting, cron persistence & C2 identification, SUID-backdoor detection and containment | 4 |
+| **SOC: SIEM JSON Log Triage with jq** | Intermediate | `jq` filtering of structured events, action breakdown, brute-force attribution, breach tracing | 3 |
+
+Eight self-contained labs, 15–20 minutes each, spanning Linux administration, cryptography, offensive recon, privilege-escalation remediation, and a full blue-team / SOC analyst track.
 
 ---
 
