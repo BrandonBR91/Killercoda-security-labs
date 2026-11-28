@@ -53,6 +53,9 @@ section.labs{padding:46px 0}
 .chip{font:700 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
 .chip.beg{background:var(--greensoft);color:var(--green)}
 .chip.int{background:var(--ambersoft);color:var(--amber)}
+.chip.adv{background:#2a1930;color:#d98bff}
+.card.wide{grid-column:1/-1;background:linear-gradient(120deg,#171c26,#1a2130)}
+.card.wide h3{font-size:21px}
 .steps{margin-left:auto;color:var(--mute);font:600 12px JetBrains Mono}
 .card h3{font-size:18px;font-weight:700;line-height:1.25}
 .card p{color:var(--mute);font-size:14.5px;flex:1}
@@ -72,6 +75,7 @@ footer a{color:#cfe0ff}
   <nav>
     <a href="#fundamentals">Fundamentals</a>
     <a href="#soc">SOC Track</a>
+    <a href="#capstone">Capstone</a>
     <a class="ghbtn" href="https://github.com/BrandonBR91/Killercoda-security-labs" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
 </div></header>
@@ -82,7 +86,7 @@ footer a{color:#cfe0ff}
   <h1>Learn security by doing, not by reading.</h1>
   <p class="lede">I built these labs to practice the skills behind my CompTIA certs and a SOC analyst role — real Linux environments, not flashcards. Each one sets up a realistic scenario, makes you do the work, and checks whether you actually did it.</p>
   <div class="stats">
-    <div class="stat"><b>11</b><span>interactive labs</span></div>
+    <div class="stat"><b>12</b><span>interactive labs</span></div>
     <div class="stat"><b>7</b><span>in the SOC track</span></div>
     <div class="stat"><b>0</b><span>installs needed</span></div>
     <div class="stat"><b>100%</b><span>auto-graded</span></div>
@@ -103,6 +107,12 @@ footer a{color:#cfe0ff}
   <div class="shead"><h2>SOC Analyst Track</h2><span class="count">7 labs · beginner → advanced</span></div>
   <p class="sdesc">A path through the data a SOC analyst works every day: system logs, web logs, email, SIEM telemetry, endpoints, packet captures, and Windows events. Each lab hands you a real incident and asks you to work it.</p>
   <div class="grid" id="grid-soc"></div>
+</div></section>
+
+<section class="labs" id="capstone" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="shead"><h2>Capstone</h2><span class="count">1 lab · everything, end to end</span></div>
+  <p class="sdesc">When you've worked through the track, put it all together: one real breach, investigated across every data source in a single long lab.</p>
+  <div class="grid" id="grid-cap"></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -139,7 +149,20 @@ function card([slug,title,lvl,steps,blurb]){
     </div></article>`;
 }
 document.getElementById("grid-fund").innerHTML = FUND.map(card).join("");
+const CAP = [
+  ["capstone-the-web01-breach","Capstone: The web01 Breach","adv",10,"One attacker, worked end to end — SSH brute force → web recon → persistence → a backdoor → C2 beaconing → a Windows pivot. You triage every data source (logs, host, packet capture, Windows SIEM), build the IOC list, and contain it. Each step gives you the objective and a hint, with the solution behind a dropdown."]
+];
+function capcard([slug,title,lvl,steps,blurb]){
+  return `<article class="card wide">
+    <div class="row1"><span class="chip adv">Advanced</span><span class="steps">${steps} steps</span></div>
+    <h3>${title}</h3><p>${blurb}</p>
+    <div class="cardcta">
+      <a class="mini launch" href="${KC}${slug}" target="_blank" rel="noopener">Launch ↗</a>
+      <a class="mini src" href="${GH}${slug}" target="_blank" rel="noopener">Source</a>
+    </div></article>`;
+}
 document.getElementById("grid-soc").innerHTML = SOC.map(card).join("");
+document.getElementById("grid-cap").innerHTML = CAP.map(capcard).join("");
 </script>
 </body>
 </html>

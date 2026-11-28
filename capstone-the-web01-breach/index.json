@@ -1,0 +1,23 @@
+{
+  "title": "Capstone: The web01 Breach",
+  "description": "A full cross-source incident investigation. One attacker, worked end to end: SSH brute force, web recon, persistence, a backdoor, C2 beaconing, and a Windows pivot. Triage every data source, build the IOC list, and contain it. Auto-graded.",
+  "difficulty": "advanced",
+  "time": "45 minutes",
+  "details": {
+    "intro": { "title": "Briefing", "text": "intro/text.md", "background": "intro/background.sh" },
+    "steps": [
+      { "title": "Triage the alert", "text": "step01/text.md", "verify": "step01/verify.sh" },
+      { "title": "Confirm the breach", "text": "step02/text.md", "verify": "step02/verify.sh" },
+      { "title": "How they got in first", "text": "step03/text.md", "verify": "step03/verify.sh" },
+      { "title": "Persistence: the account", "text": "step04/text.md", "verify": "step04/verify.sh" },
+      { "title": "Persistence: the C2", "text": "step05/text.md", "verify": "step05/verify.sh" },
+      { "title": "The backdoor", "text": "step06/text.md", "verify": "step06/verify.sh" },
+      { "title": "Network confirmation", "text": "step07/text.md", "verify": "step07/verify.sh" },
+      { "title": "The Windows pivot", "text": "step08/text.md", "verify": "step08/verify.sh" },
+      { "title": "Build the IOC list", "text": "step09/text.md", "verify": "step09/verify.sh" },
+      { "title": "Contain & remediate", "text": "step10/text.md", "verify": "step10/verify.sh" }
+    ],
+    "finish": { "title": "Case closed", "text": "finish/text.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

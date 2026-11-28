@@ -39,6 +39,14 @@ This is the part I care about most. Seven labs that walk through the data a SOC 
 | **Phishing Email Header Analysis** | Beginner | Read raw email headers to prove a "PayPal" message is fake |
 | **Windows Event Log Triage** | Intermediate | Use Windows Event IDs (4625/4624/4720…) to reconstruct an attack |
 
+### Capstone
+
+Once the track clicks, this one puts it all together — a single breach worked end to end.
+
+| Lab | Level | What you do |
+|-----|-------|-------------|
+| **The web01 Breach** | Advanced | Follow one attacker from start to finish: an SSH brute force → web recon → persistence → a backdoor → C2 beaconing → a pivot to Windows. You triage every data source (logs, the host, a packet capture, Windows events), build the IOC list, and contain it — 10 steps, with hints and reveal-the-solution dropdowns instead of the command handed to you. |
+
 ## How the grading works
 
 Each lab is just a folder. A setup script builds the scenario when the lab starts, and every step has its own check script that looks at what you actually did on the system:
