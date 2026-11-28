@@ -1,86 +1,67 @@
-# Security Training Labs — Interactive, Auto-Graded Hands-On Scenarios
+# Security Training Labs
 
-A collection of **interactive cybersecurity labs** that run in a real cloud Linux VM in the browser — no install, no local VM required. Each lab seeds a realistic environment, walks the learner through a task, and **automatically grades their work** with verification scripts.
+Hands-on cybersecurity labs I built to actually *practice* this stuff instead of just reading about it. Each one spins up a real Linux machine in your browser, drops you into a scenario, and checks your work as you go. No install, no VM to set up on your own machine.
 
-Built in the [Killercoda](https://killercoda.com) / Katacoda scenario format. Register this repository on a Killercoda creator profile and every lab becomes a live, shareable, click-to-launch environment.
+I'm studying for my CompTIA certs and working toward a SOC analyst role, and honestly I got tired of passive studying. Reading "run `find / -perm -4000` to find SUID binaries" is not the same as actually hunting down a backdoor someone left on a box. So I made labs that make you do the thing — and then grade whether you actually did it.
 
-> Authored by **BrandonBR91** — hands-on labs covering Linux administration (RHCSA), offensive security (eJPT/OSCP-style privilege escalation), and blue-team log analysis (SOC triage).
+They run on [Killercoda](https://killercoda.com), which hosts the VM in the cloud, so even a laptop that can't run VirtualBox can do all of these.
 
----
+## What's in here
 
-## The labs
+11 labs, about 15–20 minutes each.
 
-### Core labs
+### The fundamentals
 
-| Lab | Level | Skills demonstrated | Steps |
-|-----|-------|---------------------|-------|
-| **RHCSA: User & Permission Management** | Beginner | User/group administration, `sudo`/`wheel`, setgid team directories, octal permissions | 4 |
-| **Security+: TLS, Certificates & Crypto** | Beginner | OpenSSL RSA keys & X.509 certs, SHA-256 integrity, AES encrypt/decrypt | 3 |
-| **Network Enumeration with nmap** | Beginner | Port scanning, `-sV` service/version detection, service identification | 3 |
-| **Linux Privilege Escalation: Find & Fix** | Intermediate | SUID enumeration (`find -perm -4000`), `sudo -l` abuse, world-writable root cron, remediation | 3 |
+| Lab | Level | What you do |
+|-----|-------|-------------|
+| **RHCSA: User & Permission Management** | Beginner | Create users and groups, grant sudo, build a setgid team share |
+| **Security+: TLS, Certificates & Crypto** | Beginner | Make an RSA key + cert with OpenSSL, hash for integrity, encrypt/decrypt with AES |
+| **Network Enumeration with nmap** | Beginner | Scan a host, do version detection, figure out what's running |
+| **Linux Privilege Escalation: Find & Fix** | Intermediate | Track down a SUID binary, a sudo misconfig, and a writable root cron job — then fix them |
 
-### SOC Analyst track
+### SOC analyst track
 
-A focused path for aspiring Security Operations Center (SOC) analysts — reading logs, triaging hosts, and querying structured telemetry.
+This is the part I care about most. Seven labs that walk through the data a SOC analyst actually stares at all day — system logs, web logs, endpoints, SIEM data, packet captures, phishing emails, and Windows events.
 
-| Lab | Level | Skills demonstrated | Steps |
-|-----|-------|---------------------|-------|
-| **SOC: Brute-Force Log Triage** | Beginner | `auth.log` analysis, `grep`/`awk`/`sort`/`uniq` pipelines, incident triage, persistence detection | 3 |
-| **SOC: Web Server Log Attack Analysis** | Beginner | nginx access-log analysis, scanner detection (404 patterns), SQL-injection spotting (500s), User-Agent fingerprinting | 4 |
-| **SOC: Linux Host Intrusion Triage** | Intermediate | Rogue-account hunting, cron persistence & C2 identification, SUID-backdoor detection and containment | 4 |
-| **SOC: SIEM JSON Log Triage with jq** | Intermediate | `jq` filtering of structured events, action breakdown, brute-force attribution, breach tracing | 3 |
-| **SOC: Packet Analysis with tcpdump** | Intermediate | `tcpdump`/`tshark`/`strings` on a pcap, cleartext-credential recovery, C2 domain detection, insecure-protocol ID | 3 |
-| **SOC: Phishing Email Header Analysis** | Beginner | Raw email headers, Return-Path vs From spoofing, originating IP, SPF/DMARC verdicts, Reply-To mismatch | 4 |
-| **SOC: Windows Event Log Triage** | Intermediate | Windows Security Event IDs (4625/4624/4720/4672), brute-force attribution, RDP logon & persistence detection | 3 |
+| Lab | Level | What you do |
+|-----|-------|-------------|
+| **Brute-Force Log Triage** | Beginner | Work an SSH attack out of `auth.log` — rank the attacker, confirm the breach, find the account they planted |
+| **Web Server Log Attack Analysis** | Beginner | Pull a scanner, a SQL injection, and the attacker's tool out of an nginx access log |
+| **Linux Host Intrusion Triage** | Intermediate | Hunt a rogue user, cron persistence + its C2 address, and a SUID backdoor, then contain it |
+| **SIEM JSON Log Triage with jq** | Intermediate | Slice structured JSON events with `jq` to find the brute-forced account and trace the breach |
+| **Packet Analysis with tcpdump** | Intermediate | Pull a cleartext password and a C2 domain out of a packet capture |
+| **Phishing Email Header Analysis** | Beginner | Read raw email headers to prove a "PayPal" message is fake |
+| **Windows Event Log Triage** | Intermediate | Use Windows Event IDs (4625/4624/4720…) to reconstruct an attack |
 
-Eleven self-contained labs, 15–20 minutes each, spanning Linux administration, cryptography, offensive recon, privilege-escalation remediation, and a full blue-team / SOC analyst track (log, web, host, SIEM, packet, email, and Windows-event triage).
+## How the grading works
 
----
-
-## How it works
-
-Every scenario folder follows the Killercoda structure:
+Each lab is just a folder. A setup script builds the scenario when the lab starts, and every step has its own check script that looks at what you actually did on the system:
 
 ```
-<scenario>/
-  index.json          # metadata: title, description, steps, backend image
+<lab>/
+  index.json         # title, steps, which Linux image to boot
   intro/
-    text.md           # what the learner reads first
-    background.sh      # seeds the environment (users, logs, vulns) at launch
+    text.md          # the briefing
+    background.sh     # sets up the scenario (plants the logs, the backdoor, etc.)
   step1/
-    text.md           # the task
-    verify.sh          # exit 0 = task complete (auto-grades the learner)
+    text.md          # the task
+    verify.sh         # checks your work — exits 0 if you got it right
   ...
-  finish/text.md
+  finish/
 ```
 
-- **`background.sh`** runs at launch to build a realistic starting state — e.g. the privesc lab plants a rogue SUID binary, a world-writable root script, and a dangerous `sudo` rule; the SOC lab writes a brute-force incident into `/var/log/auth.log`.
-- **`verify.sh`** is the auto-grader. It checks the *actual system state* the learner produced — for example `[ "$(stat -c %a /srv/cases)" = "2770" ]` — and its exit code tells Killercoda whether the step passed. No multiple choice; you either did it or you didn't.
+There's no multiple choice anywhere. `verify.sh` checks the real system state — did the directory actually end up `2770`, is the SUID bit actually gone, does your answer file hold the right IP. You either did it or you didn't.
 
----
+## Running them
 
-## Try it
+The easy way is on Killercoda, where each lab becomes a one-click launch. Steps are in [`PUBLISHING.md`](PUBLISHING.md) — short version: sign in with GitHub, point Killercoda at this repo, done.
 
-**Option A — publish on Killercoda (recommended):** see [`PUBLISHING.md`](PUBLISHING.md). In short: create a free Killercoda creator account, add this GitHub repo, and push. Each scenario gets its own launch URL you can share or embed in a portfolio.
+If you'd rather just read, everything's here in plain Markdown — the briefings, the hints, and the grading scripts.
 
-**Option B — read the content here:** every task, hint and grading script is in this repo, so the labs are fully readable without launching anything.
+## A note on the content
 
----
-
-## Skills this project demonstrates
-
-- **Linux systems administration** aligned to RHCSA objectives (users, groups, permissions, sudo).
-- **Offensive security fundamentals** — enumerating and remediating local privilege-escalation paths (SUID, sudo, cron).
-- **Security operations / blue team** — triaging an intrusion from raw logs end to end.
-- **Shell scripting & automation** — environment seeding and state-based verification in Bash.
-- **Instructional / scenario design** — turning skills into guided, auto-graded, reproducible labs ("infrastructure as content").
-
-## Suggested resume line
-
-> Authored a public repository of interactive, auto-graded cybersecurity labs (Linux administration, privilege-escalation remediation, and SOC log triage) deployed as live browser-based environments via Killercoda.
-
----
+These are deliberately realistic — the privesc lab really does plant a sudo misconfig, the SOC labs really do write attacker traffic into the logs. It's all fake data on a throwaway VM, meant for learning. Don't point any of these techniques at systems you don't own.
 
 ## License
 
-Released under the MIT License — see [`LICENSE`](LICENSE). Scenario content is for authorized, educational lab use only.
+MIT — see [`LICENSE`](LICENSE).
