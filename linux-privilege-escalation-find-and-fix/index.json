@@ -1,0 +1,16 @@
+{
+  "title": "Linux Privilege Escalation: Find & Fix",
+  "description": "Enumerate three classic local privilege-escalation weaknesses (SUID, world-writable root cron, dangerous sudo) and remediate them. Offensive awareness plus the defensive skill that gets you hired.",
+  "difficulty": "intermediate",
+  "time": "20 minutes",
+  "details": {
+    "intro": { "title": "Overview", "text": "intro/text.md", "background": "intro/background.sh" },
+    "steps": [
+      { "title": "Rogue SUID binary", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "World-writable root script", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "Dangerous sudo rule", "text": "step3/text.md", "verify": "step3/verify.sh" }
+    ],
+    "finish": { "title": "Done", "text": "finish/text.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

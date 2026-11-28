@@ -1,0 +1,16 @@
+{
+  "title": "Security+: TLS, Certificates & Crypto",
+  "description": "Hands-on cryptography with OpenSSL: generate a key and self-signed certificate, verify integrity with hashing, and encrypt/decrypt a file with AES. Core Security+ crypto objectives, auto-graded.",
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "details": {
+    "intro": { "title": "Overview", "text": "intro/text.md", "background": "intro/background.sh" },
+    "steps": [
+      { "title": "Key & certificate", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "Integrity with hashing", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "Symmetric encryption (AES)", "text": "step3/text.md", "verify": "step3/verify.sh" }
+    ],
+    "finish": { "title": "Done", "text": "finish/text.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

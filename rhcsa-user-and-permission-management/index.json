@@ -1,0 +1,17 @@
+{
+  "title": "RHCSA: User & Permission Management",
+  "description": "Create users and groups, grant sudo, and build a setgid team directory. Core RHCSA tasks, auto-graded in a real Linux VM.",
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "details": {
+    "intro": { "title": "Overview", "text": "intro/text.md", "background": "intro/background.sh" },
+    "steps": [
+      { "title": "Create a user", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "Groups & membership", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "Grant admin via sudo", "text": "step3/text.md", "verify": "step3/verify.sh" },
+      { "title": "A setgid team share", "text": "step4/text.md", "verify": "step4/verify.sh" }
+    ],
+    "finish": { "title": "Done", "text": "finish/text.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

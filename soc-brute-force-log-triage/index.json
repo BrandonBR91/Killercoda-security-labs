@@ -1,0 +1,16 @@
+{
+  "title": "SOC: Brute-Force Log Triage",
+  "description": "Investigate an SSH brute-force incident from real auth logs: rank the attacker, confirm the breach, and find the persistence account. Blue-team log analysis, auto-graded.",
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "details": {
+    "intro": { "title": "Overview", "text": "intro/text.md", "background": "intro/background.sh" },
+    "steps": [
+      { "title": "Rank the brute force", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "Did they get in?", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "Find the persistence", "text": "step3/text.md", "verify": "step3/verify.sh" }
+    ],
+    "finish": { "title": "Done", "text": "finish/text.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}
