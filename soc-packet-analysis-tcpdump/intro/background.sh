@@ -15,3 +15,6 @@ pkts.append(Ether()/IP(src="10.0.0.5", dst="45.133.1.77")/TCP(sport=40002, dport
 pkts.append(Ether()/IP(src="10.0.0.5", dst="93.184.216.34")/TCP(sport=40001, dport=80)/Raw(load="GET / HTTP/1.1\r\nHost: example.com\r\n\r\n"))
 wrpcap("/root/capture.pcap", pkts)
 PY
+
+# Tell the foreground script setup is finished.
+touch /tmp/.lab-ready

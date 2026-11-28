@@ -13,3 +13,6 @@ done
 echo '{"ts":"2026-11-25T00:50:00Z","action":"login_success","user":"alice","src_ip":"10.0.0.5"}' >> /root/events.json
 echo '{"ts":"2026-11-25T00:55:00Z","action":"file_read","user":"alice","src_ip":"10.0.0.5"}' >> /root/events.json
 echo '{"ts":"2026-11-25T02:01:00Z","action":"login_success","user":"root","src_ip":"203.0.113.50"}' >> /root/events.json
+
+# Tell the foreground script setup is finished.
+touch /tmp/.lab-ready

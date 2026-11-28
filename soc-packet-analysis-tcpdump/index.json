@@ -4,13 +4,35 @@
   "difficulty": "intermediate",
   "time": "20 minutes",
   "details": {
-    "intro": { "title": "Overview", "text": "intro/text.md", "background": "intro/background.sh" },
+    "intro": {
+      "title": "Overview",
+      "text": "intro/text.md",
+      "background": "intro/background.sh",
+      "foreground": "intro/foreground.sh"
+    },
     "steps": [
-      { "title": "Recover the cleartext password", "text": "step1/text.md", "verify": "step1/verify.sh" },
-      { "title": "Find the C2 domain", "text": "step2/text.md", "verify": "step2/verify.sh" },
-      { "title": "Name the insecure protocol", "text": "step3/text.md", "verify": "step3/verify.sh" }
+      {
+        "title": "Recover the cleartext password",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Find the C2 domain",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "Name the insecure protocol",
+        "text": "step3/text.md",
+        "verify": "step3/verify.sh"
+      }
     ],
-    "finish": { "title": "Done", "text": "finish/text.md" }
+    "finish": {
+      "title": "Done",
+      "text": "finish/text.md"
+    }
   },
-  "backend": { "imageid": "ubuntu" }
+  "backend": {
+    "imageid": "ubuntu"
+  }
 }
