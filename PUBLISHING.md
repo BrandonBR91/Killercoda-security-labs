@@ -37,10 +37,10 @@ Put those links in your portfolio, your resume, or your LinkedIn.
 
 ---
 
-## Before you push — a 2-minute checklist
+## Before you push — a 1-minute checklist
 
-- Replace **"BrandonBR91"** in `README.md` and the intro of each lab's `finish/text.md` with your real name/handle.
-- Replace `BrandonBR91` placeholders with your GitHub username.
+- Your GitHub username (**BrandonBR91**) is already filled in throughout the repo, including the `git remote` and Killercoda URLs below.
+- (Optional) In `README.md` and `LICENSE`, swap the author handle **BrandonBR91** for your real/legal name if you'd prefer that on the copyright line.
 - (Optional) Rename the repo folder if you want a different project name.
 
 ## Editing or adding a lab
