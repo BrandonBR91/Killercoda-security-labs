@@ -1,0 +1,17 @@
+{
+  "title": "SOC: Phishing Email Header Analysis",
+  "description": "A reported email claims to be from PayPal. Read the raw headers to expose the real sender, the originating IP, the failed SPF check, and the mismatched reply-to. Auto-graded.",
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "details": {
+    "intro": { "title": "Overview", "text": "intro/text.md", "background": "intro/background.sh" },
+    "steps": [
+      { "title": "The real sender", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "Originating IP", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "SPF verdict", "text": "step3/text.md", "verify": "step3/verify.sh" },
+      { "title": "The mismatched reply-to", "text": "step4/text.md", "verify": "step4/verify.sh" }
+    ],
+    "finish": { "title": "Done", "text": "finish/text.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

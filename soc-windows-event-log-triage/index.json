@@ -1,0 +1,16 @@
+{
+  "title": "SOC: Windows Event Log Triage",
+  "description": "Triage Windows Security events (as a SIEM ingests them) by Event ID: find the brute-forced account (4625), the successful logon (4624), and the account the attacker created (4720). Auto-graded.",
+  "difficulty": "intermediate",
+  "time": "15 minutes",
+  "details": {
+    "intro": { "title": "Overview", "text": "intro/text.md", "background": "intro/background.sh" },
+    "steps": [
+      { "title": "The brute-forced account", "text": "step1/text.md", "verify": "step1/verify.sh" },
+      { "title": "The successful logon", "text": "step2/text.md", "verify": "step2/verify.sh" },
+      { "title": "The new account", "text": "step3/text.md", "verify": "step3/verify.sh" }
+    ],
+    "finish": { "title": "Done", "text": "finish/text.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

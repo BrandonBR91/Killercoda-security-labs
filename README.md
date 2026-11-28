@@ -29,8 +29,11 @@ A focused path for aspiring Security Operations Center (SOC) analysts — readin
 | **SOC: Web Server Log Attack Analysis** | Beginner | nginx access-log analysis, scanner detection (404 patterns), SQL-injection spotting (500s), User-Agent fingerprinting | 4 |
 | **SOC: Linux Host Intrusion Triage** | Intermediate | Rogue-account hunting, cron persistence & C2 identification, SUID-backdoor detection and containment | 4 |
 | **SOC: SIEM JSON Log Triage with jq** | Intermediate | `jq` filtering of structured events, action breakdown, brute-force attribution, breach tracing | 3 |
+| **SOC: Packet Analysis with tcpdump** | Intermediate | `tcpdump`/`tshark`/`strings` on a pcap, cleartext-credential recovery, C2 domain detection, insecure-protocol ID | 3 |
+| **SOC: Phishing Email Header Analysis** | Beginner | Raw email headers, Return-Path vs From spoofing, originating IP, SPF/DMARC verdicts, Reply-To mismatch | 4 |
+| **SOC: Windows Event Log Triage** | Intermediate | Windows Security Event IDs (4625/4624/4720/4672), brute-force attribution, RDP logon & persistence detection | 3 |
 
-Eight self-contained labs, 15–20 minutes each, spanning Linux administration, cryptography, offensive recon, privilege-escalation remediation, and a full blue-team / SOC analyst track.
+Eleven self-contained labs, 15–20 minutes each, spanning Linux administration, cryptography, offensive recon, privilege-escalation remediation, and a full blue-team / SOC analyst track (log, web, host, SIEM, packet, email, and Windows-event triage).
 
 ---
 
