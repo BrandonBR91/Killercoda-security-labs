@@ -60,7 +60,7 @@ There's no multiple choice anywhere. `verify.sh` checks the real system state �
 
 ## Running them
 
-The easy way is on Killercoda, where each lab becomes a one-click launch. Steps are in [`PUBLISHING.md`](PUBLISHING.md) — short version: sign in with GitHub, point Killercoda at this repo, done.
+They're live on Killercoda — pick any lab on [my Killercoda profile](https://killercoda.com/brandonbr91) or hit **Launch** on the [landing page](https://brandonbr91.github.io/Killercoda-security-labs/) and you'll be in a terminal in under a minute. (Want to host your own copy? See [`PUBLISHING.md`](PUBLISHING.md).)
 
 If you'd rather just read, everything's here in plain Markdown — the briefings, the hints, and the grading scripts.
 

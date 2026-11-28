@@ -31,7 +31,7 @@ Add the webhook Killercoda gives you to your GitHub repo (**Settings → Webhook
 ## 4. Launch & share
 
 Each scenario gets its own URL, e.g.
-`https://killercoda.com/BrandonBR91/scenario/soc-brute-force-log-triage`
+`https://killercoda.com/brandonbr91/scenario/soc-brute-force-log-triage`
 
 Put those links in your portfolio, your resume, or your LinkedIn.
 
